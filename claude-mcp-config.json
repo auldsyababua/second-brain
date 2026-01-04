@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/mcp-config.schema.json",
+  "mcpServers": {
+    "jfdi-brain": {
+      "command": "node",
+      "args": ["mcp-servers/brain-server/dist/index.js"],
+      "env": {
+        "BRAIN_DIR": "./brain"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+version: '3.8'
+
+# JFDI System - Local Development Stack
+#
+# CRITICAL: Uses Claude Agent SDK with local session authentication.
+# The ~/.claude/ directory is mounted to provide session access.
+# Run 'claude login' before starting these services.
+
+services:
+  # The Engine - Python backend using Claude Agent SDK
+  engine:
+    build:
+      context: ./apps/engine
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount brain directory for persistent storage
+      - ./brain:/app/brain
+      # CRITICAL: Mount Claude session for Max subscription access
+      - ~/.claude:/root/.claude:ro
+    environment:
+      - BRAIN_DIR=/app/brain
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # The Bridge - Voice/Text input UI
+  bridge:
+    build:
+      context: ./apps/bridge
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_ENGINE_URL=http://localhost:8000
+    depends_on:
+      - engine
+
+  # The Dashboard - Task/CRM view
+  dashboard:
+    build:
+      context: ./apps/dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_ENGINE_URL=http://localhost:8000
+    depends_on:
+      - engine
+
+  # MCP Brain Server (optional - for Claude Desktop integration)
+  brain-mcp:
+    build:
+      context: ./mcp-servers/brain-server
+      dockerfile: Dockerfile
+    volumes:
+      - ./brain:/app/brain
+    environment:
+      - BRAIN_DIR=/app/brain
+
+networks:
+  default:
+    name: jfdi-network

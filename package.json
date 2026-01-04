@@ -1,0 +1,26 @@
+{
+  "name": "jfdi-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JFDI System - Local-first task management using Claude Agent SDK",
+  "scripts": {
+    "dev": "docker-compose up",
+    "dev:engine": "cd apps/engine && python main.py",
+    "dev:bridge": "cd apps/bridge && npm run dev",
+    "dev:dashboard": "cd apps/dashboard && npm run dev",
+    "build": "docker-compose build",
+    "install:all": "npm run install:bridge && npm run install:dashboard && npm run install:mcp",
+    "install:bridge": "cd apps/bridge && npm install",
+    "install:dashboard": "cd apps/dashboard && npm install",
+    "install:mcp": "cd mcp-servers/brain-server && npm install"
+  },
+  "keywords": [
+    "jfdi",
+    "task-management",
+    "claude",
+    "agent-sdk",
+    "local-first"
+  ],
+  "author": "",
+  "license": "MIT"
+}

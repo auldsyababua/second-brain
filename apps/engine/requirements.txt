@@ -1,0 +1,20 @@
+# JFDI Engine Dependencies
+# Claude Agent SDK - uses local session auth (no API key needed)
+claude-agent-sdk>=0.1.0
+
+# Web framework for API endpoints
+fastapi>=0.109.0
+uvicorn>=0.27.0
+
+# Markdown/YAML processing
+python-frontmatter>=1.1.0
+pyyaml>=6.0.1
+
+# File watching for brain updates
+watchdog>=4.0.0
+
+# HTTP client
+httpx>=0.26.0
+
+# Date/time handling
+python-dateutil>=2.8.2

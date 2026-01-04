@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build outputs
+.next/
+dist/
+build/
+*.egg-info/
+
+# Environment files (never commit secrets!)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.pytest_cache/
+
+# Docker
+.docker/
+
+# Brain data (keep templates, ignore actual data for privacy)
+brain/tasks/*.md
+!brain/tasks/_template.md
+brain/contacts/*.md
+!brain/contacts/_template.md
+brain/notes/*.md
